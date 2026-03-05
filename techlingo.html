@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TechLingo</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#58cc02;
+text-align:center;
+color:white;
+}
+
+h1{
+margin-top:20px;
+}
+
+.game{
+background:white;
+color:black;
+width:350px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+button{
+background:#58cc02;
+border:none;
+color:white;
+padding:12px;
+margin:6px;
+width:90%;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#46a302;
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.progress{
+background:#ddd;
+border-radius:10px;
+height:20px;
+margin-bottom:15px;
+}
+
+.bar{
+background:#58cc02;
+height:100%;
+width:0%;
+border-radius:10px;
+}
+
+.levels{
+margin-top:20px;
+}
+
+.level-btn{
+width:40px;
+height:40px;
+border-radius:50%;
+margin:5px;
+background:#ddd;
+color:black;
+}
+
+.active{
+background:#58cc02;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮 TechLingo</h1>
+<p>Aprende inglés técnico</p>
+
+<div class="game">
+
+<div class="stats">
+<span id="lives">❤️ 3</span>
+<span id="score">⭐ 0</span>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+</div>
+
+<div class="levels" id="levels"></div>
+
+<script>
+
+let lives=3
+let score=0
+let level=0
+
+const questions=[
+
+{q:"Algorithm significa:",a:["Algoritmo","Pantalla","Cable"],c:0},
+
+{q:"Database significa:",a:["Base de datos","Monitor","Teclado"],c:0},
+
+{q:"Server significa:",a:["Servidor","Usuario","Aplicación"],c:0},
+
+{q:"Bug significa:",a:["Error","Archivo","Red"],c:0},
+
+{q:"Network significa:",a:["Red","Cable","Pantalla"],c:0},
+
+{q:"Software significa:",a:["Programa","Memoria","Router"],c:0},
+
+{q:"Hardware significa:",a:["Partes físicas","Aplicación","Sistema"],c:0},
+
+{q:"Cloud significa:",a:["Nube informática","Archivo","Pantalla"],c:0},
+
+{q:"Input significa:",a:["Entrada","Salida","Servidor"],c:0},
+
+{q:"Output significa:",a:["Salida","Entrada","Cable"],c:0}
+
+]
+
+function createLevels(){
+
+let html=""
+
+for(let i=0;i<questions.length;i++){
+
+html+=`<button class="level-btn ${i===level?'active':''}">${i+1}</button>`
+
+}
+
+document.getElementById("levels").innerHTML=html
+
+}
+
+function loadQuestion(){
+
+if(level>=questions.length){
+
+document.getElementById("question").innerHTML="🎉 ¡Completaste todos los niveles!"
+document.getElementById("answers").innerHTML=""
+return
+
+}
+
+let q=questions[level]
+
+document.getElementById("question").innerText=q.q
+
+let ans=""
+
+q.a.forEach((a,i)=>{
+
+ans+=`<button onclick="answer(${i})">${a}</button>`
+
+})
+
+document.getElementById("answers").innerHTML=ans
+
+document.getElementById("bar").style.width=(level/questions.length*100)+"%"
+
+createLevels()
+
+}
+
+function answer(i){
+
+if(i===questions[level].c){
+
+score+=10
+alert("✅ Correcto")
+
+level++
+
+}else{
+
+lives--
+
+alert("❌ Incorrecto")
+
+}
+
+document.getElementById("score").innerText="⭐ "+score
+document.getElementById("lives").innerText="❤️ "+lives
+
+if(lives<=0){
+
+document.getElementById("question").innerHTML="💀 Te quedaste sin vidas"
+document.getElementById("answers").innerHTML=""
+return
+
+}
+
+loadQuestion()
+
+}
+
+loadQuestion()
+
+</script>
+
+</body>
+</html>
